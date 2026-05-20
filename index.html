@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freaky Team | Anamnese Completa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+--bg:#050505;
+--card:#111111;
+--border:rgba(255,255,255,.08);
+--text:#fff;
+--muted:#9d9d9d;
+--red:#ff1e2d;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:
+radial-gradient(circle at top left, rgba(255,30,45,.18), transparent 30%),
+linear-gradient(135deg,#020202,#0b0b0d);
+color:var(--text);
+padding:20px;
+}
+
+.container{
+max-width:1300px;
+margin:auto;
+display:grid;
+grid-template-columns:420px 1fr;
+gap:24px;
+}
+
+.sidebar{
+background:rgba(15,15,15,.94);
+border:1px solid var(--border);
+border-radius:32px;
+padding:32px;
+position:sticky;
+top:20px;
+overflow:hidden;
+height:max-content;
+}
+
+.sidebar::before{
+content:'';
+position:absolute;
+width:420px;
+height:420px;
+background:radial-gradient(circle, rgba(255,30,45,.18), transparent 70%);
+right:-200px;
+bottom:-200px;
+}
+
+.logo,.logo-small,.sidebar h1,.sidebar p,.info-list{position:relative;z-index:2}
+
+.logo{
+font-size:42px;
+font-weight:900;
+letter-spacing:-3px;
+}
+
+.logo span{color:var(--red)}
+
+.logo-small{
+font-size:12px;
+letter-spacing:5px;
+margin-top:-4px;
+color:var(--red);
+font-weight:700;
+}
+
+.sidebar h1{
+font-size:56px;
+line-height:.95;
+margin-top:60px;
+letter-spacing:-3px;
+text-transform:uppercase;
+}
+
+.sidebar h1 span{color:var(--red)}
+
+.sidebar p{
+margin-top:24px;
+color:#c8c8c8;
+line-height:1.7;
+}
+
+.info-list{
+display:flex;
+flex-direction:column;
+gap:14px;
+margin-top:36px;
+}
+
+.info-box{
+padding:18px;
+border-radius:18px;
+border:1px solid var(--border);
+background:rgba(255,255,255,.03);
+}
+
+.info-box strong{display:block;margin-bottom:6px}
+
+.form-wrapper{
+background:rgba(15,15,15,.95);
+border:1px solid var(--border);
+border-radius:32px;
+overflow:hidden;
+}
+
+.topbar{
+padding:28px 32px;
+border-bottom:1px solid var(--border);
+}
+
+.progress-info{
+display:flex;
+justify-content:space-between;
+margin-bottom:14px;
+font-size:14px;
+font-weight:700;
+color:#b5b5b5;
+}
+
+.progress{
+width:100%;
+height:10px;
+background:#1d1d1d;
+border-radius:999px;
+overflow:hidden;
+}
+
+.progress-bar{
+height:100%;
+width:8%;
+background:linear-gradient(90deg,#b70d1a,var(--red));
+transition:.3s;
+}
+
+form{padding:34px}
+
+.step{display:none;animation:fade .25s ease}
+.step.active{display:block}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(8px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+.step-title h2{
+font-size:40px;
+letter-spacing:-2px;
+margin-bottom:8px;
+}
+
+.step-title p{
+color:#9e9e9e;
+margin-bottom:28px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:18px;
+}
+
+.full{grid-column:1/-1}
+
+label{
+display:block;
+margin-bottom:10px;
+font-size:14px;
+font-weight:700;
+}
+
+.required-star{color:var(--red);font-weight:900}
+
+input,select,textarea{
+width:100%;
+padding:16px;
+background:#0b0b0b;
+border:1px solid rgba(255,255,255,.08);
+border-radius:16px;
+color:white;
+font-family:inherit;
+font-size:15px;
+outline:none;
+transition:.2s;
+}
+
+input:focus,select:focus,textarea:focus{
+border-color:rgba(255,30,45,.7);
+box-shadow:0 0 0 4px rgba(255,30,45,.12);
+}
+
+textarea{min-height:120px;resize:vertical}
+
+.option-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:14px;
+}
+
+.option-item{
+display:flex;
+align-items:center;
+gap:10px;
+padding:16px;
+border-radius:16px;
+border:1px solid rgba(255,255,255,.08);
+background:rgba(255,255,255,.03);
+line-height:1.35;
+}
+
+.option-item input{width:18px;height:18px;accent-color:var(--red)}
+
+.actions{
+display:flex;
+justify-content:space-between;
+gap:14px;
+margin-top:34px;
+padding-top:24px;
+border-top:1px solid rgba(255,255,255,.08);
+}
+
+button{
+height:56px;
+padding:0 26px;
+border:none;
+border-radius:16px;
+font-family:inherit;
+font-size:15px;
+font-weight:800;
+cursor:pointer;
+transition:.2s;
+}
+
+.btn-prev{
+background:#1b1b1b;
+color:white;
+border:1px solid rgba(255,255,255,.08);
+}
+
+.btn-next{
+background:linear-gradient(135deg,var(--red),#a80b18);
+color:white;
+box-shadow:0 12px 30px rgba(255,30,45,.25);
+}
+
+.btn-next:hover{transform:translateY(-1px)}
+
+.footer-grid{
+display:grid;
+grid-template-columns:1fr 1fr 1fr;
+gap:14px;
+margin-top:22px;
+}
+
+.footer-card{
+padding:16px;
+border-radius:16px;
+border:1px solid rgba(255,255,255,.08);
+background:rgba(255,255,255,.03);
+font-size:13px;
+line-height:1.6;
+color:#a8a8a8;
+}
+
+.footer-card strong{display:block;margin-bottom:4px;color:white}
+
+@media(max-width:980px){
+.container{grid-template-columns:1fr}
+.sidebar{position:relative;top:0}
+}
+
+@media(max-width:680px){
+.grid,.option-grid,.footer-grid{grid-template-columns:1fr}
+form,.topbar{padding:22px}
+.sidebar h1{font-size:42px}
+.step-title h2{font-size:30px}
+.actions{flex-direction:column-reverse}
+button{width:100%}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<div class="sidebar">
+<div class="logo">FREAKY <span>TEAM</span></div>
+<div class="logo-small">TREINO + DIETA</div>
+
+<h1>EVOLUA COM <span>ESTRATÉGIA</span>.</h1>
+
+<p>
+Preencha sua anamnese completa com atenção. Suas respostas serão usadas para montar um planejamento individualizado de dieta e treino.
+</p>
+
+<div class="info-list">
+<div class="info-box"><strong>Planejamento completo</strong>Dieta e treino alinhados ao seu objetivo, rotina e experiência.</div>
+<div class="info-box"><strong>Menos repetição</strong>Perguntas unificadas para deixar o preenchimento mais rápido.</div>
+<div class="info-box"><strong>Mais precisão</strong>Quanto mais detalhes, melhor será sua estratégia.</div>
+</div>
+</div>
+
+<div class="form-wrapper">
+<div class="topbar">
+<div class="progress-info">
+<span id="stepText">Etapa 1 de 12</span>
+<span id="percentText">8%</span>
+</div>
+<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+</div>
+
+<form id="completeForm" action="https://formspree.io/f/mqejzlyq" method="POST">
+
+<div class="step active">
+<div class="step-title"><h2>Dados pessoais</h2><p>Informações básicas para identificação e acompanhamento.</p></div>
+<div class="grid">
+<div class="full"><label>Nome completo <span class="required-star">*</span></label><input type="text" required name="nome"></div>
+<div><label>Idade <span class="required-star">*</span></label><input type="number" required name="idade"></div>
+<div><label>Data de nascimento <span class="required-star">*</span></label><input type="date" required name="nascimento"></div>
+<div><label>Sexo biológico <span class="required-star">*</span></label><select required name="sexo"><option value="" disabled selected>Selecione</option><option>Masculino</option><option>Feminino</option></select></div>
+<div><label>Altura <span class="required-star">*</span></label><input type="text" required name="altura" placeholder="Ex: 1,70m"></div>
+<div><label>Peso atual <span class="required-star">*</span></label><input type="text" required name="peso" placeholder="Ex: 79kg"></div>
+<div><label>Cidade/Estado <span class="required-star">*</span></label><input type="text" required name="cidade_estado"></div>
+<div><label>Profissão <span class="required-star">*</span></label><input type="text" required name="profissao"></div>
+<div><label>WhatsApp <span class="required-star">*</span></label><input type="text" required name="whatsapp" placeholder="(00) 00000-0000"></div>
+<div><label>E-mail <span class="required-star">*</span></label><input type="email" required name="email">
+<input type="hidden" name="_subject" value="Nova Anamnese Completa - Freaky Team">
+<input type="hidden" name="_captcha" value="false"></div>
+</div>
+</div>
+
+<div class="step">
+<div class="step-title"><h2>Objetivos</h2><p>Unindo seus objetivos de dieta e treino.</p></div>
+<label>Qual seu principal objetivo? <span class="required-star">*</span></label>
+<div class="option-grid">
+<label class="option-item"><input type="checkbox" name="objetivo" value="Hipertrofia">Hipertrofia</label>
+<label class="option-item"><input type="checkbox" name="objetivo" value="Emagrecimento">Emagrecimento</label>
+<label class="option-item"><input type="checkbox" name="objetivo" value="Definição muscular">Definição muscular</label>
+<label class="option-item"><input type="checkbox" name="objetivo" value="Ganho de força">Ganho de força</label>
+<label class="option-item"><input type="checkbox" name="objetivo" value="Performance">Melhora de performance</label>
+<label class="option-item"><input type="checkbox" name="objetivo" value="Saúde e qualidade de vida">Saúde e qualidade de vida</label>
+</div>
+<div style="margin-top:18px"><label>Outro objetivo</label><input type="text" name="outro_objetivo"></div>
+<div style="margin-top:24px">
+<label>Qual parte do corpo você mais deseja melhorar? <span class="required-star">*</span></label>
+<div class="option-grid">
+<label class="option-item"><input type="checkbox" name="parte_corpo" value="Pernas">Pernas</label>
+<label class="option-item"><input type="checkbox" name="parte_corpo" value="Glúteos">Glúteos</label>
+<label class="option-item"><input type="checkbox" name="parte_corpo" value="Abdômen">Abdômen</label>
+<label class="option-item"><input type="checkbox" name="parte_corpo" value="Costas">Costas</label>
+<label class="option-item"><input type="checkbox" name="parte_corpo" value="Ombros">Ombros</label>
+<label class="option-item"><input type="checkbox" name="parte_corpo" value="Braços">Braços</label>
+<label class="option-item"><input type="checkbox" name="parte_corpo" value="Peitoral">Peitoral</label>
+<label class="option-item"><input type="checkbox" name="parte_corpo" value="Corpo todo">Corpo todo</label>
+</div>
+</div>
+<div style="margin-top:18px"><label>Descreva seus objetivos com mais detalhes <span class="required-star">*</span></label><textarea required name="objetivos_detalhados"></textarea></div>
+</div>
+
+<div class="step">
+<div class="step-title"><h2>Rotina e estilo de vida</h2><p>Essas informações ajudam a encaixar dieta e treino na sua realidade.</p></div>
+<div class="grid">
+<div><label>Tipo de trabalho <span class="required-star">*</span></label><select required name="tipo_trabalho"><option value="" disabled selected>Selecione</option><option>Sedentário</option><option>Em pé/moderadamente ativo</option><option>Trabalho físico</option><option>Remoto</option><option>Escala/turnos</option></select></div>
+<div><label>Como considera sua rotina diária? <span class="required-star">*</span></label><select required name="rotina_diaria"><option value="" disabled selected>Selecione</option><option>Leve</option><option>Moderada</option><option>Muito cansativa</option><option>Muito irregular</option></select></div>
+<div><label>Quantas horas dorme por noite? <span class="required-star">*</span></label><input type="text" required name="sono_horas" placeholder="Ex: 7h"></div>
+<div><label>Qualidade do sono <span class="required-star">*</span></label><select required name="sono_qualidade"><option value="" disabled selected>Selecione</option><option>Péssima</option><option>Ruim</option><option>Média</option><option>Boa</option><option>Excelente</option></select></div>
+<div class="full"><label>Nível de estresse atual <span class="required-star">*</span></label><select required name="estresse"><option value="" disabled selected>Selecione</option><option>Baixo</option><option>Moderado</option><option>Alto</option></select></div>
+<div class="full"><label>Descreva sua rotina diária <span class="required-star">*</span></label><textarea required name="rotina_descricao"></textarea></div>
+</div>
+</div>
+
+<div class="step">
+<div class="step-title"><h2>Alimentação atual</h2><p>Descreva sua alimentação normal com o máximo de detalhes possível.</p></div>
+<div class="grid">
+<div class="full"><label>Café da manhã <span class="required-star">*</span></label><textarea required name="cafe_manha"></textarea></div>
+<div class="full"><label>Almoço <span class="required-star">*</span></label><textarea required name="almoco"></textarea></div>
+<div class="full"><label>Lanche da tarde <span class="required-star">*</span></label><textarea required name="lanche"></textarea></div>
+<div class="full"><label>Janta <span class="required-star">*</span></label><textarea required name="janta"></textarea></div>
+<div class="full"><label>Ceia</label><textarea name="ceia"></textarea></div>
+<div><label>Quantas refeições realiza por dia? <span class="required-star">*</span></label><input type="text" required name="refeicoes_dia"></div>
+<div><label>Costuma pular refeições? <span class="required-star">*</span></label><select required name="pula_refeicoes"><option value="" disabled selected>Selecione</option><option>Nunca</option><option>Raramente</option><option>Às vezes</option><option>Frequentemente</option></select></div>
+<div><label>Come por horário ou apenas quando sente fome? <span class="required-star">*</span></label><input type="text" required name="fome_ou_horario"></div>
+<div><label>Costuma comer fora de casa? <span class="required-star">*</span></label><select required name="come_fora"><option value="" disabled selected>Selecione</option><option>Sim</option><option>Não</option><option>Às vezes</option></select></div>
+<div class="full"><label>Com qual frequência come fora? <span class="required-star">*</span></label><input type="text" required name="frequencia_fora"></div>
+</div>
+</div>
+
+<div class="step">
+<div class="step-title"><h2>Preferências e restrições alimentares</h2><p>Liste gostos, aversões, alergias e restrições.</p></div>
+<div class="grid">
+<div class="full"><label>Alimentos que mais gosta <span class="required-star">*</span></label><textarea required name="alimentos_gosta"></textarea></div>
+<div class="full"><label>Alimentos que não gosta <span class="required-star">*</span></label><textarea required name="alimentos_nao_gosta"></textarea></div>
+<div class="full"><label>Comida favorita</label><input type="text" name="comida_favorita"></div>
+<div><label>Como avalia sua alimentação no geral? <span class="required-star">*</span></label><select required name="avaliacao_alimentacao"><option value="" disabled selected>Selecione</option><option>Muito saudável</option><option>Relativamente saudável</option><option>Regular</option><option>Ruim</option></select></div>
+<div><label>Possui intolerância à lactose? <span class="required-star">*</span></label><select required name="lactose"><option value="" disabled selected>Selecione</option><option>Sim</option><option>Não</option></select></div>
+<div><label>Possui intolerância ao glúten? <span class="required-star">*</span></label><select required name="gluten"><option value="" disabled selected>Selecione</option><option>Sim</option><option>Não</option></select></div>
+<div><label>Tem alergia alimentar? <span class="required-star">*</span></label><select required name="alergia"><option value="" disabled selected>Selecione</option><option>Sim</option><option>Não</option></select></div>
+<div><label>Segue alguma dieta especial? <span class="required-star">*</span></label><select required name="dieta_especial"><option value="" disabled selected>Selecione</option><option>Não</option><option>Vegetariana</option><option>Vegana</option><option>Sem glúten</option><option>Low carb</option><option>Outra</option></select></div>
+<div class="full"><label>Alguma outra restrição relevante?</label><textarea name="restricoes_detalhes"></textarea></div>
+</div>
+</div>
+
+<div class="step">
+<div class="step-title"><h2>Hidratação e bebidas</h2><p>Consumo de água, refrigerantes, café/chá e álcool.</p></div>
+<div class="grid">
+<div><label>Quantos litros de água por dia? <span class="required-star">*</span></label><input type="text" required name="agua_dia"></div>
+<div><label>Tem dificuldade em bater meta de água? <span class="required-star">*</span></label><select required name="dificuldade_agua"><option value="" disabled selected>Selecione</option><option>Sim</option><option>Não</option></select></div>
+<div><label>Consome refrigerantes? <span class="required-star">*</span></label><select required name="refrigerante"><option value="" disabled selected>Selecione</option><option>Sim</option><option>Não</option><option>Às vezes</option></select></div>
+<div><label>Consome café ou chá? <span class="required-star">*</span></label><select required name="cafe_cha"><option value="" disabled selected>Selecione</option><option>Sim</option><option>Não</option><option>Às vezes</option></select></div>
+<div><label>Consome bebida alcoólica? <span class="required-star">*</span></label><select required name="alcool"><option value="" disabled selected>Selecione</option><option>Não</option><option>Raramente</option><option>Fim de semana</option><option>2-3x por semana</option><option>Diariamente</option></select></div>
+<div class="full"><label>Detalhe o consumo dessas bebidas</label><textarea name="detalhe_bebidas"></textarea></div>
+</div>
+</div>
+
+<div class="step">
+<div class="step-title"><h2>Histórico e suplementação</h2><p>Informe dietas anteriores, suplementos, medicamentos e recursos ergogênicos.</p></div>
+<div class="grid">
+<div><label>Já fez dieta estruturada antes? <span class="required-star">*</span></label><select required name="dieta_antes"><option value="" disabled selected>Selecione</option><option>Sim</option><option>Não</option></select></div>
+<div><label>Usa suplementos? <span class="required-star">*</span></label><select required name="usa_suplementos"><option value="" disabled selected>Selecione</option><option>Sim</option><option>Não</option></select></div>
+<div><label>Usa medicamentos? <span class="required-star">*</span></label><select required name="usa_medicamentos"><option value="" disabled selected>Selecione</option><option>Sim</option><option>Não</option></select></div>
+<div><label>Utiliza ou já utilizou hormônios/anabolizantes? <span class="required-star">*</span></label><select required name="hormonios"><option value="" disabled selected>Selecione</option><option>Sim</option><option>Não</option></select></div>
+<div class="full"><label>Explique dietas ou protocolos anteriores</label><textarea name="historico_dietas_protocolos"></textarea></div>
+<div class="full"><label>Quais suplementos utiliza?</label><textarea name="quais_suplementos"></textarea></div>
+<div class="full"><label>Quais medicamentos utiliza?</label><textarea name="quais_medicamentos"></textarea></div>
+<div class="full"><label>Se já utilizou hormônios/anabolizantes, quais?</label><textarea name="quais_hormonios"></textarea></div>
+</div>
+</div>
+
+<div class="step">
+<div class="step-title"><h2>Experiência com treino</h2><p>Conte sobre seu histórico e nível atual de musculação.</p></div>
+<div class="grid">
+<div><label>Você já treinou musculação antes? <span class="required-star">*</span></label><select required name="ja_treinou"><option value="" disabled selected>Selecione</option><option>Sim</option><option>Não</option></select></div>
+<div><label>Há quanto tempo treina? <span class="required-star">*</span></label><select required name="tempo_treino"><option value="" disabled selected>Selecione</option><option>Nunca treinei</option><option>Menos de 6 meses</option><option>6 meses a 1 ano</option><option>1 a 3 anos</option><option>Mais de 3 anos</option></select></div>
+<div><label>Como considera seu nível? <span class="required-star">*</span></label><select required name="nivel_treino"><option value="" disabled selected>Selecione</option><option>Iniciante</option><option>Intermediário</option><option>Avançado</option></select></div>
+<div><label>Já teve acompanhamento profissional? <span class="required-star">*</span></label><select required name="acompanhamento_profissional"><option value="" disabled selected>Selecione</option><option>Sim</option><option>Não</option></select></div>
+<div><label>Faz cardio atualmente? <span class="required-star">*</span></label><select required name="cardio"><option value="" disabled selected>Selecione</option><option>Sim</option><option>Não</option></select></div>
+<div><label>Quantas vezes por semana faz cardio?</label><input type="text" name="cardio_frequencia"></div>
+<div class="full"><label>Qual cardio costuma fazer?</label><div class="option-grid"><label class="option-item"><input type="checkbox" name="tipo_cardio" value="Caminhada">Caminhada</label><label class="option-item"><input type="checkbox" name="tipo_cardio" value="Corrida">Corrida</label><label class="option-item"><input type="checkbox" name="tipo_cardio" value="Bicicleta">Bicicleta</label><label class="option-item"><input type="checkbox" name="tipo_cardio" value="Escada">Escada</label><label class="option-item"><input type="checkbox" name="tipo_cardio" value="HIIT">HIIT</label><label class="option-item"><input type="checkbox" name="tipo_cardio" value="Outro">Outro</label></div></div>
+</div>
+</div>
+
+<div class="step">
+<div class="step-title"><h2>Disponibilidade e equipamentos</h2><p>Informe onde, quando e com quais recursos você irá treinar.</p></div>
+<div class="grid">
+<div><label>Quantos dias por semana consegue treinar? <span class="required-star">*</span></label><select required name="dias_treino"><option value="" disabled selected>Selecione</option><option>2x</option><option>3x</option><option>4x</option><option>5x</option><option>6x</option><option>7x</option></select></div>
+<div><label>Quanto tempo por treino? <span class="required-star">*</span></label><select required name="tempo_por_treino"><option value="" disabled selected>Selecione</option><option>30 min</option><option>45 min</option><option>60 min</option><option>90 min</option><option>Mais de 90 min</option></select></div>
+<div><label>Qual horário costuma treinar? <span class="required-star">*</span></label><select required name="horario_treino"><option value="" disabled selected>Selecione</option><option>Manhã</option><option>Tarde</option><option>Noite</option><option>Horário variável</option></select></div>
+<div><label>Onde irá treinar? <span class="required-star">*</span></label><select required name="local_treino"><option value="" disabled selected>Selecione</option><option>Academia completa</option><option>Academia de condomínio</option><option>Em casa</option><option>Outro</option></select></div>
+</div>
+<div style="margin-top:18px"><label>Caso treine em casa, quais equipamentos possui?</label><div class="option-grid"><label class="option-item"><input type="checkbox" name="equipamentos_casa" value="Halteres">Halteres</label><label class="option-item"><input type="checkbox" name="equipamentos_casa" value="Barra">Barra</label><label class="option-item"><input type="checkbox" name="equipamentos_casa" value="Anilhas">Anilhas</label><label class="option-item"><input type="checkbox" name="equipamentos_casa" value="Banco">Banco</label><label class="option-item"><input type="checkbox" name="equipamentos_casa" value="Elásticos">Elásticos</label><label class="option-item"><input type="checkbox" name="equipamentos_casa" value="Máquina">Máquina</label><label class="option-item"><input type="checkbox" name="equipamentos_casa" value="Nenhum">Nenhum</label></div></div>
+<div style="margin-top:24px"><label>A academia possui:</label><div class="option-grid"><label class="option-item"><input type="checkbox" name="equipamentos_academia" value="Leg press">Leg press</label><label class="option-item"><input type="checkbox" name="equipamentos_academia" value="Hack squat">Hack squat</label><label class="option-item"><input type="checkbox" name="equipamentos_academia" value="Smith">Smith</label><label class="option-item"><input type="checkbox" name="equipamentos_academia" value="Polias">Polias</label><label class="option-item"><input type="checkbox" name="equipamentos_academia" value="Máquinas variadas">Máquinas variadas</label><label class="option-item"><input type="checkbox" name="equipamentos_academia" value="Área de cardio">Área de cardio</label></div></div>
+</div>
+
+<div class="step">
+<div class="step-title"><h2>Preferências de treino</h2><p>Conte o que você gosta, evita e prefere dentro do treino.</p></div>
+<div class="grid">
+<div class="full"><label>Quais grupamentos você mais gosta de treinar? <span class="required-star">*</span></label><textarea required name="grupamentos_gosta"></textarea></div>
+<div class="full"><label>Quais grupamentos você menos gosta de treinar? <span class="required-star">*</span></label><textarea required name="grupamentos_nao_gosta"></textarea></div>
+<div class="full"><label>Tem algum exercício que gosta muito?</label><textarea name="exercicio_gosta"></textarea></div>
+<div class="full"><label>Tem algum exercício que não gosta ou não quer fazer?</label><textarea name="exercicio_nao_quer"></textarea></div>
+<div><label>Prefere qual estilo? <span class="required-star">*</span></label><select required name="estilo_treino"><option value="" disabled selected>Selecione</option><option>Treinos curtos e intensos</option><option>Treinos mais completos e volumosos</option></select></div>
+<div><label>Você gosta de qual abordagem? <span class="required-star">*</span></label><select required name="abordagem_treino"><option value="" disabled selected>Selecione</option><option>Técnicas avançadas</option><option>Progressão de carga</option><option>Treino focado em força</option><option>Treino focado em estética</option><option>Treino tradicional</option></select></div>
+</div>
+</div>
+
+<div class="step">
+<div class="step-title"><h2>Limitações e saúde</h2><p>Essas informações ajudam a montar um plano mais seguro.</p></div>
+<div class="grid">
+<div><label>Possui limitação física, lesão ou dor frequente? <span class="required-star">*</span></label><select required name="limitacao_lesao"><option value="" disabled selected>Selecione</option><option>Sim</option><option>Não</option></select></div>
+<div><label>Possui condição de saúde que possa interferir? <span class="required-star">*</span></label><select required name="condicao_saude"><option value="" disabled selected>Selecione</option><option>Sim</option><option>Não</option></select></div>
+<div class="full"><label>Se sim, explique</label><textarea name="explicacao_limitacao"></textarea></div>
+<div class="full"><label>Tem dificuldade em realizar algum exercício específico?</label><textarea name="dificuldade_exercicio"></textarea></div>
+<div><label>Come sem fome real? <span class="required-star">*</span></label><select required name="come_sem_fome"><option value="" disabled selected>Selecione</option><option>Nunca</option><option>Raramente</option><option>Às vezes</option><option>Frequentemente</option></select></div>
+<div><label>Tem episódios de compulsão alimentar? <span class="required-star">*</span></label><select required name="compulsao"><option value="" disabled selected>Selecione</option><option>Sim</option><option>Não</option></select></div>
+<div class="full"><label>Existe alguma emoção que desencadeia descontrole alimentar?</label><textarea name="emocao_descontrole"></textarea></div>
+</div>
+</div>
+
+<div class="step">
+<div class="step-title"><h2>Expectativas finais</h2><p>Últimos detalhes para alinhar a estratégia com sua realidade.</p></div>
+<div class="grid">
+<div class="full"><label>O que você espera da consultoria? <span class="required-star">*</span></label><textarea required name="expectativa_consultoria"></textarea></div>
+<div class="full"><label>Qual sua maior dificuldade atualmente? <span class="required-star">*</span></label><select required name="maior_dificuldade"><option value="" disabled selected>Selecione</option><option>Disciplina</option><option>Dieta</option><option>Constância</option><option>Execução dos exercícios</option><option>Motivação</option><option>Falta de tempo</option><option>Outro</option></select></div>
+<div class="full"><label>Informações adicionais relevantes</label><textarea name="informacoes_adicionais"></textarea></div>
+<div class="full"><label class="option-item"><input type="checkbox" required name="termo">Confirmo que as informações preenchidas são verdadeiras e estou ciente de que os resultados dependem da minha dedicação, constância e comprometimento com o protocolo proposto.</label></div>
+</div>
+</div>
+
+<div class="actions">
+<button type="button" class="btn-prev" id="prevBtn">← Voltar</button>
+<button type="button" class="btn-next" id="nextBtn">Próxima etapa →</button>
+</div>
+
+<div class="footer-grid">
+<div class="footer-card"><strong>Completa</strong>Dieta e treino em uma única anamnese.</div>
+<div class="footer-card"><strong>Premium</strong>Experiência organizada, visual e profissional.</div>
+<div class="footer-card"><strong>Freaky Team</strong>Planejamento individualizado para evolução real.</div>
+</div>
+
+</form>
+</div>
+</div>
+
+<script>
+const steps = document.querySelectorAll('.step');
+const nextBtn = document.getElementById('nextBtn');
+const prevBtn = document.getElementById('prevBtn');
+const progressBar = document.getElementById('progressBar');
+const stepText = document.getElementById('stepText');
+const percentText = document.getElementById('percentText');
+const form = document.getElementById('completeForm');
+let currentStep = 0;
+
+function updateStep(){
+steps.forEach((step,index)=>{
+step.classList.toggle('active', index === currentStep);
+});
+const progress = ((currentStep + 1) / steps.length) * 100;
+progressBar.style.width = progress + '%';
+stepText.textContent = `Etapa ${currentStep + 1} de ${steps.length}`;
+percentText.textContent = `${Math.round(progress)}%`;
+prevBtn.style.visibility = currentStep === 0 ? 'hidden' : 'visible';
+nextBtn.textContent = currentStep === steps.length - 1 ? 'Finalizar Anamnese' : 'Próxima etapa →';
+}
+
+function validateCheckboxGroup(step, groupName){
+const group = step.querySelectorAll(`input[type="checkbox"][name="${groupName}"]`);
+if(group.length === 0) return true;
+return Array.from(group).some(input => input.checked);
+}
+
+nextBtn.addEventListener('click', () => {
+const currentFields = steps[currentStep].querySelectorAll('input, select, textarea');
+for (let field of currentFields) {
+if (!field.checkValidity()) {
+field.reportValidity();
+return;
+}
+}
+
+const checkboxGroups = ['objetivo','parte_corpo'];
+for (let groupName of checkboxGroups) {
+const hasGroup = steps[currentStep].querySelector(`input[type="checkbox"][name="${groupName}"]`);
+if(hasGroup && !validateCheckboxGroup(steps[currentStep], groupName)){
+alert('Selecione pelo menos uma opção antes de avançar.');
+return;
+}
+}
+
+if (currentStep < steps.length - 1) {
+currentStep++;
+updateStep();
+window.scrollTo({top:0, behavior:'smooth'});
+} else {
+form.submit();
+}
+});
+
+prevBtn.addEventListener('click', ()=>{
+if(currentStep > 0){
+currentStep--;
+updateStep();
+window.scrollTo({top:0,behavior:'smooth'});
+}
+});
+
+updateStep();
+</script>
+
+</body>
+</html>
